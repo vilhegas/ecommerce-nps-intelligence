@@ -81,3 +81,6 @@ A recompra coincide exatamente com a indicação de nota ≥ 8 nos 2.500 registr
 
 ## R03 — Experimentos complementares
 A definição da target e o modelo oficial permanecem inalterados. Os cenários B e C são experimentos em memória, documentados em [R03_experimentos_complementares.md](R03_experimentos_complementares.md). B utiliza indicadores de atendimento cuja disponibilidade temporal não está comprovada; o ganho aparente não autoriza implantação. O teste reutilizado não é independente. Não houve gravação de modelos complementares ou previsões individuais.
+
+## Revisão R04
+A permanece oficial. Comparação exploratória: 99/100 detratores para A, C e regra de atraso; 100/100 para B, condicionado à janela temporal. C e regra produzem a mesma ordenação com desempate estável. Não há evidência de vantagem operacional de A nessa capacidade específica. Diagnósticos por idade e região não comprovam equidade ou discriminação. Posto completo não exclui multicolinearidade aproximada. Consulte [a avaliação comparativa](R04_avaliacao_comparativa.md). Nenhum modelo persistido foi alterado.

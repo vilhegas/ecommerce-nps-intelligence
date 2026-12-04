@@ -56,3 +56,6 @@ Proposta de rotina: acompanhamento operacional por lote de pedidos e revisão pe
 O uso proposto é conceitual e condicionado à validação operacional. Não foram criados API, dashboard, integração CRM, automação, novos modelos ou dados. Nenhum reajuste foi realizado. A previsão não substitui o NPS real, não comprova aumento de recompra e não deve ser usada como critério exclusivo para atendimento. O resultado acadêmico é uma proposta documentada de aplicação prática; os controles serão consolidados na etapa 08.
 
 Referências: FIAP, IAST — Fase 1 — Tech Challenge, p. 4; Introdução ao CRISP-DM, p. 14; Como transformar uma dor de negócio em solução de dados, pp. 18–19; Metas de negócio vs. metas analíticas, pp. 11–13. Resultados internos: `06_avaliacao_modelo.md` e `05_avaliacao_modelo.ipynb`.
+
+## Complemento R04
+A comparação exploratória com a regra de ordenar por atraso identificou 99 detratores em 100 pedidos tanto para A quanto para a regra; C produziu a mesma ordenação da regra e B identificou 100, sujeito à disponibilidade temporal. Não se demonstrou ganho operacional de A sobre a regra nessa seleção. Antes de um piloto, comparar estratégias em novos dados, definir desempate operacional e capacidade; preservar revisão humana e atendimento normal. Consulte [R04](R04_avaliacao_comparativa.md).
