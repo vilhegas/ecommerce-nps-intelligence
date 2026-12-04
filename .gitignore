@@ -10,3 +10,10 @@ data/processed/*
 
 # Artefatos derivados, recriados pelo notebook
 models/*.joblib
+
+# Cópias locais da base, modelos e materiais exclusivos
+*.csv
+*.joblib
+*.pdf
+*.zip
+.env.*

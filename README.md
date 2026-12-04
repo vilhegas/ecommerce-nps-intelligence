@@ -2,13 +2,13 @@
 
 Tech Challenge — Fase 1 | FIAP Pós-Tech AI Scientist — Case NPS Preditivo.
 
-**Status:** etapa 09 aprovada; revisão técnica R02 aprovada; R03 aprovada; R04 desenvolvida, aguardando aprovação. Revisão dos slides e vídeo suspensos.
+**Status:** etapa 09 aprovada; revisão técnica R02 aprovada; R03 aprovada; R04 aprovada; R05 desenvolvida, aguardando aprovação. Revisão dos slides e vídeo suspensos.
 
 ## Objetivo
 Investigar fatores associados à satisfação no e-commerce e avaliar uma estratégia preditiva antes da pesquisa de NPS, conforme o enunciado.
 
 ## Base de dados
-Arquivo original da FIAP: `data/raw/desafio_nps_fase_1.csv`. O CSV está incluído apenas no pacote local; não será versionado publicamente sem confirmação de autorização de distribuição. Caso necessário, obtenha-o com a FIAP.
+Arquivo original da FIAP: `data/raw/desafio_nps_fase_1.csv`. O CSV está incluído apenas no pacote local; não será versionado publicamente sem confirmação de autorização de distribuição. Obtenha o CSV original no material do Tech Challenge da Fase 1 disponibilizado pela FIAP (ou solicite-o ao professor). Não foi confirmado um link público de distribuição. Crie `data/raw/`, se necessário, e coloque o arquivo com o nome exato `desafio_nps_fase_1.csv`. Confira o SHA-256 com `Get-FileHash data/raw/desafio_nps_fase_1.csv -Algorithm SHA256` (PowerShell) ou `sha256sum data/raw/desafio_nps_fase_1.csv` (Linux). Resultado esperado: `cc97b3ebb94ed7251c2ae37ee813381207023e8ef1b0cd32c339844c4347b42b`.
 
 ## Ambiente
 Python 3.13.5 (versão verificada no ambiente de preparação). No terminal da raiz:
@@ -54,7 +54,7 @@ Consulte `docs/06_avaliacao_modelo.md` e `notebooks/05_avaliacao_modelo.ipynb`. 
 Consulte [a proposta de implantação](docs/07_implantacao_conceitual.md). O modelo apoia a ordenação de pedidos após a entrega e antes da pesquisa, com revisão humana e capacidade definida pela operação. No teste, 99 dos 100 menores valores previstos eram detratores (23,2% de cobertura dos 427 detratores). A proposta não substitui a pesquisa nem implica implantação real; depende de validação temporal, operacional e em novos dados.
 
 ## Governança
-Consulte [a consolidação da governança](docs/08_governanca.md) para controles de dados, target e modelo, riscos, rastreabilidade, reprodução e uso responsável. A publicação dos dados e a revisão integral das saídas dos notebooks permanecem pendentes. O modelo é acadêmico e não está validado para produção.
+Consulte [a consolidação da governança](docs/08_governanca.md) para controles de dados, target e modelo, riscos, rastreabilidade, reprodução e uso responsável. A publicação dos dados permanece pendente de autorização. A R05 revisou as saídas atuais; versões históricas não foram removidas. O modelo é acadêmico e não está validado para produção.
 
 ## Apresentação gerencial
 Consulte a [apresentação em PowerPoint](reports/apresentacao_gerencial.pptx) e o [registro da narrativa](docs/09_storytelling_gerencial.md). A apresentação atende aos seis pontos da página 7 do desafio e usa o framework ABT da Aula 04 de EDA.
@@ -71,3 +71,6 @@ Consulte [os experimentos complementares](docs/R03_experimentos_complementares.m
 Consulte [a avaliação comparativa](docs/R04_avaliacao_comparativa.md) e execute `notebooks/07_avaliacao_comparativa.ipynb`. A, C e a regra de atraso identificaram 99 detratores nos 100 pedidos priorizados; B identificou 100, condicionado à disponibilidade temporal. A continua oficial. Diagnósticos de resíduos, correlação e desempenho por perfil são exploratórios no teste reutilizado. Cinco gráficos agregados são exportados automaticamente.
 
 ![Comparação operacional](reports/figures/comparacao_priorizacao.png)
+
+## Revisão técnica — R05
+[Revisão de governança](docs/R05_revisao_governanca.md): conferência das saídas dos sete notebooks, proteção dos dados e modelos locais, diagnóstico agregado da avaliação oficial e consolidação de riscos. O cenário A permanece oficial. A autorização de distribuição, a revisão do histórico remoto completo e a execução em ambiente limpo permanecem pendentes.

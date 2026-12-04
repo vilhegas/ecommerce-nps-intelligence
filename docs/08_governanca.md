@@ -1,6 +1,6 @@
 # Etapa 08 — Governança dos dados e do modelo
 
-**Projeto:** ecommerce-nps-intelligence | **Versão da documentação:** 1.0 | **Escopo:** acadêmico, sem implantação real.
+**Projeto:** ecommerce-nps-intelligence | **Versão da documentação:** 1.1 (R05) | **Escopo:** acadêmico, sem implantação real.
 
 ## 1. Fundamentação e escopo
 
@@ -10,7 +10,7 @@ Consolidação transversal ao CRISP-DM, não um requisito independente do desafi
 
 A fonte é o CSV `data/raw/desafio_nps_fase_1.csv`, disponibilizado pela FIAP. A unidade é a experiência associada ao pedido e cliente. São 2.500 linhas e 19 colunas, sem faltantes ou duplicidades integrais. O arquivo original é preservado; derivados são recriados em `data/processed/`. Os 633 registros com pelo menos um alerta (35 descontos acima do pedido, 121 atrasos acima do tempo de entrega, 511 resoluções positivas sem contatos; contagens sobrepostas) foram mantidos por ausência de confirmação semântica. Não há validação da origem das medições nem de sua atualidade. Consulte [qualidade dos dados](03_data_understanding.md) e [preparação](04_data_preparation.md).
 
-O Git ignora CSVs brutos e derivados e artefatos Joblib. A publicação do CSV ou dos artefatos derivados depende de autorização; o repositório público contém código e documentação. A ausência do CSV no repositório limita a reprodução por terceiros: obtenha o arquivo original pela FIAP. Antes da entrega pública, revisar também as saídas dos notebooks para evitar exposição indevida de registros individuais ou identificadores; `.gitignore` não protege conteúdo embutido nem arquivos já rastreados. Não publicar PDFs exclusivos das aulas. A autorização de publicação e a revisão integral das saídas permanecem pendentes.
+O Git ignora CSVs brutos e derivados e artefatos Joblib. A publicação do CSV ou dos artefatos derivados depende de autorização; o repositório público contém código e documentação. A ausência do CSV no repositório limita a reprodução por terceiros: obtenha o arquivo original pela FIAP. Antes da entrega pública, revisar também as saídas dos notebooks para evitar exposição indevida de registros individuais ou identificadores; `.gitignore` não protege conteúdo embutido nem arquivos já rastreados. Não publicar PDFs exclusivos das aulas. A autorização de publicação permanece pendente; a revisão das saídas atuais foi realizada na R05, sem apagar versões históricas.
 
 ## 3. Governança da variável-alvo
 
@@ -42,15 +42,15 @@ A avaliação no teste foi conferida novamente sem ajuste: MAE 1,5801; MSE 3,842
 | Independência parcial do teste | Separação antes do ajuste; EDA prévia em toda a base documentada | Validar em novos dados independentes |
 | Qualidade e semântica | Alertas documentados e análise de sensibilidade | Confirmar regras com responsáveis pelos dados |
 | Proxy e notas fracionárias | Alvo original preservado; segmentação explicitamente adaptada | Confirmar metodologia da pesquisa |
-| Viés por perfil | Erros por faixa de satisfação documentados | Avaliar desempenho por idade e região; não alegar equidade comprovada |
+| Viés por perfil | Erros por faixa de satisfação, idade e região documentados (R04) | Validar em novos dados; não alegar equidade comprovada |
 | Previsões fora de 0–10 e notas altas subestimadas | Saídas brutas e erros documentados | Revisão humana; não apresentar nota negativa como resposta real |
 | Deriva de dados e alvo | Definição versionada | Acompanhar distribuição, erros e mudanças de processo em dados futuros |
-| Impacto de negócio não demonstrado | Proposta conceitual, sem automação | Comparar com regra simples de atraso e realizar piloto supervisionado |
-| Divulgação indevida | Regras de exclusão Git | Confirmar autorização e revisar saídas dos notebooks antes da entrega |
+| Impacto de negócio não demonstrado | Proposta conceitual, sem automação | Comparação exploratória com regra de atraso realizada na R04; realizar piloto supervisionado |
+| Divulgação indevida | Regras de exclusão Git | Confirmar autorização; manter revisão das saídas e tratar histórico público conforme orientação da FIAP |
 
 ## 6. Rastreabilidade e reprodução
 
-Python 3.13.5; versões diretas fixadas em `requirements.txt`. Na raiz, criar ambiente virtual, ativá-lo, instalar com `python -m pip install -r requirements.txt` e iniciar `python -m jupyterlab`. Colocar o CSV original em `data/raw/`. Executar os cinco notebooks de 01 a 05, em ordem. Os notebooks 03 e 04 recriam os derivados e modelos; o 05 avalia sem reajuste. A semente fixa reproduz a divisão; diferenças de ambiente podem alterar bytes dos artefatos, portanto comparar previsões e métricas com tolerância numérica, não exigir hashes idênticos de arquivos gerados em plataformas distintas. Instalação em ambiente novo e reexecução integral dos cinco notebooks não foram realizadas nesta etapa documental.
+Python 3.13.5; versões diretas fixadas em `requirements.txt`. Na raiz, criar ambiente virtual, ativá-lo, instalar com `python -m pip install -r requirements.txt` e iniciar `python -m jupyterlab`. Colocar o CSV original em `data/raw/`. Executar os sete notebooks de 01 a 07, em ordem. Os notebooks 06 e 07 são análises complementares e não substituem o modelo oficial. Os notebooks 03 e 04 recriam os derivados e modelos; o 05 avalia sem reajuste. A semente fixa reproduz a divisão; diferenças de ambiente podem alterar bytes dos artefatos, portanto comparar previsões e métricas com tolerância numérica, não exigir hashes idênticos de arquivos gerados em plataformas distintas. Instalação em ambiente novo e reexecução integral dos cinco notebooks não foram realizadas nesta etapa documental.
 
 ### Registro de integridade da cópia local
 
@@ -77,10 +77,13 @@ Em eventual piloto, Ciência de Dados acompanha erros, entradas e deriva; Logís
 Nesta etapa foram conferidos o CSV e os alertas, as dependências instaladas, as saídas registradas dos cinco notebooks (sem erros registrados), as métricas reproduzidas pelos pipelines persistidos e as regras de exclusão Git. Não houve treinamento nem reexecução integral dos notebooks. A validação externa, a confirmação temporal e a autorização para divulgação continuam pendentes. O documento centraliza decisões; a apresentação e o vídeo serão desenvolvidos nas etapas seguintes.
 
 ## Registro da revisão R02
-A recompra coincide exatamente com a indicação de nota ≥ 8 nos 2.500 registros. Essa relação não demonstra causalidade ou origem sintética. Mantém-se a exclusão da variável da modelagem. A exibição de linhas individuais foi removida do notebook 01; o notebook 02 exporta gráficos agregados e omite pontos individuais e níveis operacionais com menos de 10 registros da divulgação. A revisão dos demais notebooks e do histórico público permanece pendente.
+A recompra coincide exatamente com a indicação de nota ≥ 8 nos 2.500 registros. Essa relação não demonstra causalidade ou origem sintética. Mantém-se a exclusão da variável da modelagem. A exibição de linhas individuais foi removida do notebook 01; o notebook 02 exporta gráficos agregados e omite pontos individuais e níveis operacionais com menos de 10 registros da divulgação. A revisão dos notebooks atuais foi concluída na R05; o histórico público permanece sujeito a revisão e eventual tratamento autorizado.
 
 ## R03 — Experimentos complementares
 A definição da target e o modelo oficial permanecem inalterados. Os cenários B e C são experimentos em memória, documentados em [R03_experimentos_complementares.md](R03_experimentos_complementares.md). B utiliza indicadores de atendimento cuja disponibilidade temporal não está comprovada; o ganho aparente não autoriza implantação. O teste reutilizado não é independente. Não houve gravação de modelos complementares ou previsões individuais.
 
 ## Revisão R04
 A permanece oficial. Comparação exploratória: 99/100 detratores para A, C e regra de atraso; 100/100 para B, condicionado à janela temporal. C e regra produzem a mesma ordenação com desempate estável. Não há evidência de vantagem operacional de A nessa capacidade específica. Diagnósticos por idade e região não comprovam equidade ou discriminação. Posto completo não exclui multicolinearidade aproximada. Consulte [a avaliação comparativa](R04_avaliacao_comparativa.md). Nenhum modelo persistido foi alterado.
+
+## Revisão R05
+Consulte [a revisão de governança](R05_revisao_governanca.md). A versão pública do notebook 05 utiliza apenas diagnósticos agregados. A revisão não comprova anonimização nem elimina conteúdo de commits anteriores. A autorização da FIAP permanece pendente. Nenhum modelo foi reajustado.
