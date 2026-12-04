@@ -2,7 +2,7 @@
 
 Tech Challenge — Fase 1 | FIAP Pós-Tech AI Scientist — Case NPS Preditivo.
 
-**Status:** etapa 05 — modelagem executada, aguardando aprovação. Avaliação final pendente.
+**Status:** etapa 06 — avaliação executada, aguardando aprovação. Implantação conceitual pendente.
 
 ## Objetivo
 Investigar fatores associados à satisfação no e-commerce e avaliar uma estratégia preditiva antes da pesquisa de NPS, conforme o enunciado.
@@ -24,7 +24,7 @@ python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
-Execute `notebooks/01_conhecimento_dados.ipynb` do início ao fim. Em seguida, execute `notebooks/02_analise_exploratoria.ipynb`. Em seguida, execute `notebooks/03_preparacao_dados.ipynb`, que recria os conjuntos locais de treino e teste. Execute então `notebooks/04_modelagem.ipynb`, que ajusta os modelos exclusivamente no treino e gera os artefatos locais. A instalação em um ambiente virtual novo não foi testada.
+Execute `notebooks/01_conhecimento_dados.ipynb` do início ao fim. Em seguida, execute `notebooks/02_analise_exploratoria.ipynb`. Em seguida, execute `notebooks/03_preparacao_dados.ipynb`, que recria os conjuntos locais de treino e teste. Execute então `notebooks/04_modelagem.ipynb`, que ajusta os modelos exclusivamente no treino e gera os artefatos locais. Execute `notebooks/05_avaliacao_modelo.ipynb` para avaliar os modelos persistidos no teste, sem reajuste. A instalação em um ambiente virtual novo não foi testada.
 
 ## Metodologia
 CRISP-DM, com EDA e modelagem orientadas pelos materiais originais da Fase 1. Consulte `docs/00_preparacao.md`.
@@ -45,4 +45,7 @@ Consulte `notebooks/02_analise_exploratoria.ipynb` e `docs/03_insights_negocio.m
 Consulte `docs/04_data_preparation.md` e `notebooks/03_preparacao_dados.ipynb`. Cenário proposto: após a entrega e antes da pesquisa, condicionado à disponibilidade temporal dos atributos. São 11 entradas originais, 14 após codificação da região ajustada apenas no treino; divisão 80/20 com semente 42 (2.000/500). Indicadores de atendimento sem janela conhecida, CSAT, recompra e identificadores foram excluídos. Nenhuma linha foi removida. Os derivados em `data/processed/` não são versionados. A EDA prévia usou toda a base; a futura avaliação será interna e exploratória.
 
 ## Modelagem
-Consulte `docs/05_modelagem.md` e `notebooks/04_modelagem.ipynb`. Regressão linear múltipla com referência da média, validação cruzada de cinco partições exclusivamente no treino. RMSE médio interno: 2,0304 contra 2,5085 da referência. Os pipelines são gerados em `models/` e ignorados pelo Git. O teste permanece reservado para a etapa 06.
+Consulte `docs/05_modelagem.md` e `notebooks/04_modelagem.ipynb`. Regressão linear múltipla com referência da média, validação cruzada de cinco partições exclusivamente no treino. RMSE médio interno: 2,0304 contra 2,5085 da referência. Os pipelines são gerados em `models/` e ignorados pelo Git. O teste foi utilizado somente para a avaliação da etapa 06 após o ajuste final; a EDA anterior examinou a base completa.
+
+## Avaliação do modelo
+Consulte `docs/06_avaliacao_modelo.md` e `notebooks/05_avaliacao_modelo.ipynb`. No teste de 500 registros, MAE 1,5801, MSE 3,8421, RMSE 1,9601 e R² 0,3919. Redução de RMSE de 22,04% frente à referência. Cinco previsões negativas e subestimação das notas altas limitam o uso individual. Avaliação interna, sem reajuste após teste; uso apenas exploratório até validação operacional.
