@@ -75,3 +75,6 @@ Em eventual piloto, Ciência de Dados acompanha erros, entradas e deriva; Logís
 ## 8. Validação e situação da entrega
 
 Nesta etapa foram conferidos o CSV e os alertas, as dependências instaladas, as saídas registradas dos cinco notebooks (sem erros registrados), as métricas reproduzidas pelos pipelines persistidos e as regras de exclusão Git. Não houve treinamento nem reexecução integral dos notebooks. A validação externa, a confirmação temporal e a autorização para divulgação continuam pendentes. O documento centraliza decisões; a apresentação e o vídeo serão desenvolvidos nas etapas seguintes.
+
+## Registro da revisão R02
+A recompra coincide exatamente com a indicação de nota ≥ 8 nos 2.500 registros. Essa relação não demonstra causalidade ou origem sintética. Mantém-se a exclusão da variável da modelagem. A exibição de linhas individuais foi removida do notebook 01; o notebook 02 exporta gráficos agregados e omite pontos individuais e níveis operacionais com menos de 10 registros da divulgação. A revisão dos demais notebooks e do histórico público permanece pendente.

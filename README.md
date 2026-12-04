@@ -2,7 +2,7 @@
 
 Tech Challenge — Fase 1 | FIAP Pós-Tech AI Scientist — Case NPS Preditivo.
 
-**Status:** etapa 08 aprovada; etapa 09 — apresentação gerencial desenvolvida, aguardando aprovação. Vídeo e revisão final pendentes.
+**Status:** etapa 09 aprovada; revisão técnica R02 desenvolvida, aguardando aprovação. Revisão dos slides e vídeo suspensos.
 
 ## Objetivo
 Investigar fatores associados à satisfação no e-commerce e avaliar uma estratégia preditiva antes da pesquisa de NPS, conforme o enunciado.
@@ -58,3 +58,8 @@ Consulte [a consolidação da governança](docs/08_governanca.md) para controles
 
 ## Apresentação gerencial
 Consulte a [apresentação em PowerPoint](reports/apresentacao_gerencial.pptx) e o [registro da narrativa](docs/09_storytelling_gerencial.md). A apresentação atende aos seis pontos da página 7 do desafio e usa o framework ABT da Aula 04 de EDA.
+
+## Revisão técnica — R02
+Os gráficos agregados da EDA são recriados ao executar o notebook 02 e estão em [reports/figures](reports/figures/). A recompra coincide com a regra de nota ≥ 8 em todos os registros desta base; não se infere causalidade nem impacto financeiro. A inspeção inicial não exibe mais linhas individuais. Modelo oficial e avaliação permanecem inalterados.
+
+![Detratores por atraso](reports/figures/detratores_por_atraso.png)

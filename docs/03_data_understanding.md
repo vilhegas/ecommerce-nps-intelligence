@@ -30,3 +30,6 @@ Preservar dados originais e não excluir registros por alertas ou valores extrem
 
 ## Reprodução
 Executar `notebooks/01_conhecimento_dados.ipynb` do início ao fim após configurar as dependências e inserir o CSV original em `data/raw/`. A etapa 03.2 responderá às quatro perguntas de negócio do requisito 3.
+
+## Revisão R02 — divulgação
+A inspeção inicial do notebook 01 passou a exibir tipos de dados em vez de linhas individuais. Estatísticas e verificações agregadas foram preservadas. O CSV não foi alterado. A revisão de privacidade dos demais notebooks e do histórico Git fica para R05.

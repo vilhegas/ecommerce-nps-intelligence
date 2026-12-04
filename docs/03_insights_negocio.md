@@ -30,3 +30,7 @@ A análise principal preserva todos os registros. Em comparação de sensibilida
 - Preparação: verificar a disponibilidade temporal dos indicadores, incluindo CSAT, reclamações e resolução; excluir identificadores da modelagem.
 
 As recomendações são hipóteses de ação baseadas em associações observadas, não estimativas de impacto ou regras de negócio validadas.
+
+## Revisão R02 — recompra e divulgação
+A regra exploratória `repeat_purchase_30d == (nps_score >= 8)` coincide com todos os 2.500 registros: 2.282 sem recompra (notas 0–7,9), 218 com recompra (8–10), zero divergências. A separação é exata apenas nesta base; pode refletir construção ou codificação dos dados, sem comprovar origem sintética ou causalidade. Não se deve projetar retenção, retorno financeiro ou utilizar recompra como entrada preditiva. O corte 8 não redefine as faixas de NPS.
+Os 12 gráficos agregados são exportados pelo notebook 02 para `reports/figures/`. Níveis operacionais com menos de 10 registros são omitidos nas tabelas e figuras públicas, sem exclusão da análise principal. Boxplots não mostram pontos individuais. A decisão reduz exposição, mas não assegura anonimização.
