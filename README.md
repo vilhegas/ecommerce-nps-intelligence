@@ -2,7 +2,7 @@
 
 Tech Challenge — Fase 1 | FIAP Pós-Tech AI Scientist — Case NPS Preditivo.
 
-**Status:** etapa 06 — avaliação executada, aguardando aprovação. Implantação conceitual pendente.
+**Status:** etapa 07 aprovada; etapa 08 — governança consolidada, aguardando aprovação. Apresentação gerencial e vídeo pendentes.
 
 ## Objetivo
 Investigar fatores associados à satisfação no e-commerce e avaliar uma estratégia preditiva antes da pesquisa de NPS, conforme o enunciado.
@@ -42,10 +42,16 @@ Consulte `docs/03_data_understanding.md` e `notebooks/01_conhecimento_dados.ipyn
 Consulte `notebooks/02_analise_exploratoria.ipynb` e `docs/03_insights_negocio.md`. As quatro perguntas obrigatórias foram investigadas. Nota média 4,38, NPS adaptado −79,96 e 84,36% de detratores pela convenção documentada. Atraso, reclamações e contatos com atendimento são os principais sinais operacionais negativos. A análise é descritiva e não causal; os dados originais permanecem intactos.
 
 ## Preparação dos dados
-Consulte `docs/04_data_preparation.md` e `notebooks/03_preparacao_dados.ipynb`. Cenário proposto: após a entrega e antes da pesquisa, condicionado à disponibilidade temporal dos atributos. São 11 entradas originais, 14 após codificação da região ajustada apenas no treino; divisão 80/20 com semente 42 (2.000/500). Indicadores de atendimento sem janela conhecida, CSAT, recompra e identificadores foram excluídos. Nenhuma linha foi removida. Os derivados em `data/processed/` não são versionados. A EDA prévia usou toda a base; a futura avaliação será interna e exploratória.
+Consulte `docs/04_data_preparation.md` e `notebooks/03_preparacao_dados.ipynb`. Cenário proposto: após a entrega e antes da pesquisa, condicionado à disponibilidade temporal dos atributos. São 11 entradas originais, 14 após codificação da região ajustada apenas no treino; divisão 80/20 com semente 42 (2.000/500). Indicadores de atendimento sem janela conhecida, CSAT, recompra e identificadores foram excluídos. Nenhuma linha foi removida. Os derivados em `data/processed/` não são versionados. A EDA prévia usou toda a base; a avaliação foi interna e exploratória.
 
 ## Modelagem
 Consulte `docs/05_modelagem.md` e `notebooks/04_modelagem.ipynb`. Regressão linear múltipla com referência da média, validação cruzada de cinco partições exclusivamente no treino. RMSE médio interno: 2,0304 contra 2,5085 da referência. Os pipelines são gerados em `models/` e ignorados pelo Git. O teste foi utilizado somente para a avaliação da etapa 06 após o ajuste final; a EDA anterior examinou a base completa.
 
 ## Avaliação do modelo
 Consulte `docs/06_avaliacao_modelo.md` e `notebooks/05_avaliacao_modelo.ipynb`. No teste de 500 registros, MAE 1,5801, MSE 3,8421, RMSE 1,9601 e R² 0,3919. Redução de RMSE de 22,04% frente à referência. Cinco previsões negativas e subestimação das notas altas limitam o uso individual. Avaliação interna, sem reajuste após teste; uso apenas exploratório até validação operacional.
+
+## Implantação conceitual
+Consulte [a proposta de implantação](docs/07_implantacao_conceitual.md). O modelo apoia a ordenação de pedidos após a entrega e antes da pesquisa, com revisão humana e capacidade definida pela operação. No teste, 99 dos 100 menores valores previstos eram detratores (23,2% de cobertura dos 427 detratores). A proposta não substitui a pesquisa nem implica implantação real; depende de validação temporal, operacional e em novos dados.
+
+## Governança
+Consulte [a consolidação da governança](docs/08_governanca.md) para controles de dados, target e modelo, riscos, rastreabilidade, reprodução e uso responsável. A publicação dos dados e a revisão integral das saídas dos notebooks permanecem pendentes. O modelo é acadêmico e não está validado para produção.
