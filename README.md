@@ -2,7 +2,7 @@
 
 Tech Challenge — Fase 1 | FIAP Pós-Tech AI Scientist — Case NPS Preditivo.
 
-**Status:** etapa 02 — definição da variável-alvo, aguardando aprovação. EDA e modelagem ainda não realizadas.
+**Status:** etapa 03.1 — conhecimento e qualidade dos dados, aguardando aprovação. EDA de negócio e modelagem ainda não realizadas.
 
 ## Objetivo
 Investigar fatores associados à satisfação no e-commerce e avaliar uma estratégia preditiva antes da pesquisa de NPS, conforme o enunciado.
@@ -24,7 +24,7 @@ python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
-Os notebooks serão criados nas etapas aprovadas, em ordem de execução. Não há resultados a reproduzir ainda. A instalação em um ambiente virtual novo não foi testada.
+Execute `notebooks/01_conhecimento_dados.ipynb` do início ao fim. Os próximos notebooks serão criados na ordem das etapas aprovadas. A instalação em um ambiente virtual novo não foi testada.
 
 ## Metodologia
 CRISP-DM, com EDA e modelagem orientadas pelos materiais originais da Fase 1. Consulte `docs/00_preparacao.md`.
@@ -34,3 +34,6 @@ Consulte `docs/01_entendimento_negocio.md` para as respostas ao requisito 1 do d
 
 ## Definição da variável-alvo
 Consulte `docs/02_definicao_target.md` para o requisito 2, a definição v1.0 de `nps_score` e os riscos associados. As notas originais são preservadas; a convenção de segmentação será avaliada na EDA.
+
+## Conhecimento e qualidade dos dados
+Consulte `docs/03_data_understanding.md` e `notebooks/01_conhecimento_dados.ipynb`. A base contém 2.500 registros e 19 variáveis, sem faltantes ou duplicidades integrais. Alertas de coerência foram documentados, sem alterar o CSV.
