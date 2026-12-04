@@ -2,7 +2,7 @@
 
 Tech Challenge — Fase 1 | FIAP Pós-Tech AI Scientist — Case NPS Preditivo.
 
-**Status:** etapa 03.2 — análise exploratória de dados executada, aguardando aprovação. Modelagem ainda não realizada.
+**Status:** etapa 04 — preparação dos dados executada, aguardando aprovação. Modelagem ainda não realizada.
 
 ## Objetivo
 Investigar fatores associados à satisfação no e-commerce e avaliar uma estratégia preditiva antes da pesquisa de NPS, conforme o enunciado.
@@ -24,7 +24,7 @@ python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
-Execute `notebooks/01_conhecimento_dados.ipynb` do início ao fim. Em seguida, execute `notebooks/02_analise_exploratoria.ipynb`. Os próximos notebooks serão criados na ordem das etapas aprovadas. A instalação em um ambiente virtual novo não foi testada.
+Execute `notebooks/01_conhecimento_dados.ipynb` do início ao fim. Em seguida, execute `notebooks/02_analise_exploratoria.ipynb`. Em seguida, execute `notebooks/03_preparacao_dados.ipynb`, que recria os conjuntos locais de treino e teste. Os próximos notebooks serão criados na ordem das etapas aprovadas. A instalação em um ambiente virtual novo não foi testada.
 
 ## Metodologia
 CRISP-DM, com EDA e modelagem orientadas pelos materiais originais da Fase 1. Consulte `docs/00_preparacao.md`.
@@ -40,3 +40,6 @@ Consulte `docs/03_data_understanding.md` e `notebooks/01_conhecimento_dados.ipyn
 
 ## Análise exploratória de dados
 Consulte `notebooks/02_analise_exploratoria.ipynb` e `docs/03_insights_negocio.md`. As quatro perguntas obrigatórias foram investigadas. Nota média 4,38, NPS adaptado −79,96 e 84,36% de detratores pela convenção documentada. Atraso, reclamações e contatos com atendimento são os principais sinais operacionais negativos. A análise é descritiva e não causal; os dados originais permanecem intactos.
+
+## Preparação dos dados
+Consulte `docs/04_data_preparation.md` e `notebooks/03_preparacao_dados.ipynb`. Cenário proposto: após a entrega e antes da pesquisa, condicionado à disponibilidade temporal dos atributos. São 11 entradas originais, 14 após codificação da região ajustada apenas no treino; divisão 80/20 com semente 42 (2.000/500). Indicadores de atendimento sem janela conhecida, CSAT, recompra e identificadores foram excluídos. Nenhuma linha foi removida. Os derivados em `data/processed/` não são versionados. A EDA prévia usou toda a base; a futura avaliação será interna e exploratória.
