@@ -2,7 +2,7 @@
 
 Tech Challenge — Fase 1 | FIAP Pós-Tech AI Scientist — Case NPS Preditivo.
 
-**Status:** etapa 04 — preparação dos dados executada, aguardando aprovação. Modelagem ainda não realizada.
+**Status:** etapa 05 — modelagem executada, aguardando aprovação. Avaliação final pendente.
 
 ## Objetivo
 Investigar fatores associados à satisfação no e-commerce e avaliar uma estratégia preditiva antes da pesquisa de NPS, conforme o enunciado.
@@ -24,7 +24,7 @@ python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
-Execute `notebooks/01_conhecimento_dados.ipynb` do início ao fim. Em seguida, execute `notebooks/02_analise_exploratoria.ipynb`. Em seguida, execute `notebooks/03_preparacao_dados.ipynb`, que recria os conjuntos locais de treino e teste. Os próximos notebooks serão criados na ordem das etapas aprovadas. A instalação em um ambiente virtual novo não foi testada.
+Execute `notebooks/01_conhecimento_dados.ipynb` do início ao fim. Em seguida, execute `notebooks/02_analise_exploratoria.ipynb`. Em seguida, execute `notebooks/03_preparacao_dados.ipynb`, que recria os conjuntos locais de treino e teste. Execute então `notebooks/04_modelagem.ipynb`, que ajusta os modelos exclusivamente no treino e gera os artefatos locais. A instalação em um ambiente virtual novo não foi testada.
 
 ## Metodologia
 CRISP-DM, com EDA e modelagem orientadas pelos materiais originais da Fase 1. Consulte `docs/00_preparacao.md`.
@@ -33,7 +33,7 @@ CRISP-DM, com EDA e modelagem orientadas pelos materiais originais da Fase 1. Co
 Consulte `docs/01_entendimento_negocio.md` para as respostas ao requisito 1 do desafio.
 
 ## Definição da variável-alvo
-Consulte `docs/02_definicao_target.md` para o requisito 2, a definição v1.0 de `nps_score` e os riscos associados. As notas originais são preservadas; a convenção de segmentação será avaliada na EDA.
+Consulte `docs/02_definicao_target.md` para o requisito 2, a definição v1.0 de `nps_score` e os riscos associados. As notas originais são preservadas; a convenção de segmentação adaptada está documentada na EDA.
 
 ## Conhecimento e qualidade dos dados
 Consulte `docs/03_data_understanding.md` e `notebooks/01_conhecimento_dados.ipynb`. A base contém 2.500 registros e 19 variáveis, sem faltantes ou duplicidades integrais. Alertas de coerência foram documentados, sem alterar o CSV.
@@ -43,3 +43,6 @@ Consulte `notebooks/02_analise_exploratoria.ipynb` e `docs/03_insights_negocio.m
 
 ## Preparação dos dados
 Consulte `docs/04_data_preparation.md` e `notebooks/03_preparacao_dados.ipynb`. Cenário proposto: após a entrega e antes da pesquisa, condicionado à disponibilidade temporal dos atributos. São 11 entradas originais, 14 após codificação da região ajustada apenas no treino; divisão 80/20 com semente 42 (2.000/500). Indicadores de atendimento sem janela conhecida, CSAT, recompra e identificadores foram excluídos. Nenhuma linha foi removida. Os derivados em `data/processed/` não são versionados. A EDA prévia usou toda a base; a futura avaliação será interna e exploratória.
+
+## Modelagem
+Consulte `docs/05_modelagem.md` e `notebooks/04_modelagem.ipynb`. Regressão linear múltipla com referência da média, validação cruzada de cinco partições exclusivamente no treino. RMSE médio interno: 2,0304 contra 2,5085 da referência. Os pipelines são gerados em `models/` e ignorados pelo Git. O teste permanece reservado para a etapa 06.
