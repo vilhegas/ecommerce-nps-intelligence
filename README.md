@@ -2,7 +2,7 @@
 
 Tech Challenge — Fase 1 | FIAP Pós-Tech AI Scientist — Case NPS Preditivo.
 
-**Status:** etapa 09 aprovada; revisão técnica R02 desenvolvida, aguardando aprovação. Revisão dos slides e vídeo suspensos.
+**Status:** etapa 09 aprovada; revisão técnica R02 aprovada; R03 desenvolvida, aguardando aprovação. Revisão dos slides e vídeo suspensos.
 
 ## Objetivo
 Investigar fatores associados à satisfação no e-commerce e avaliar uma estratégia preditiva antes da pesquisa de NPS, conforme o enunciado.
@@ -63,3 +63,6 @@ Consulte a [apresentação em PowerPoint](reports/apresentacao_gerencial.pptx) e
 Os gráficos agregados da EDA são recriados ao executar o notebook 02 e estão em [reports/figures](reports/figures/). A recompra coincide com a regra de nota ≥ 8 em todos os registros desta base; não se infere causalidade nem impacto financeiro. A inspeção inicial não exibe mais linhas individuais. Modelo oficial e avaliação permanecem inalterados.
 
 ![Detratores por atraso](reports/figures/detratores_por_atraso.png)
+
+## Revisão técnica — R03
+Consulte [os experimentos complementares](docs/R03_experimentos_complementares.md) e execute `notebooks/06_experimentos_complementares.ipynb` após os notebooks anteriores. RMSE no teste reutilizado: A (oficial) 1,9601; B (com atendimento) 1,6899; C (apenas atraso) 1,9465. A permanece oficial; B depende de confirmação temporal e C apresenta diferença pequena. Comparações exploratórias, sem nova validação independente ou substituição de artefatos.

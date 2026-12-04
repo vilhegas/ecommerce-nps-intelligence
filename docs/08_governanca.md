@@ -78,3 +78,6 @@ Nesta etapa foram conferidos o CSV e os alertas, as dependências instaladas, as
 
 ## Registro da revisão R02
 A recompra coincide exatamente com a indicação de nota ≥ 8 nos 2.500 registros. Essa relação não demonstra causalidade ou origem sintética. Mantém-se a exclusão da variável da modelagem. A exibição de linhas individuais foi removida do notebook 01; o notebook 02 exporta gráficos agregados e omite pontos individuais e níveis operacionais com menos de 10 registros da divulgação. A revisão dos demais notebooks e do histórico público permanece pendente.
+
+## R03 — Experimentos complementares
+A definição da target e o modelo oficial permanecem inalterados. Os cenários B e C são experimentos em memória, documentados em [R03_experimentos_complementares.md](R03_experimentos_complementares.md). B utiliza indicadores de atendimento cuja disponibilidade temporal não está comprovada; o ganho aparente não autoriza implantação. O teste reutilizado não é independente. Não houve gravação de modelos complementares ou previsões individuais.
